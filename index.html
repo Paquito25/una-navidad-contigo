@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Una Navidad Contigo ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Nieve realista multicapa -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Audio de fondo -->
+  <audio id="bg-music" src="assets/audio/cancion.mp3" loop preload="auto"></audio>
+
+  <!-- Pantalla de Bienvenida: Sobre Real con Sello de Cera -->
+  <div id="welcome-screen" class="welcome-screen">
+    <div id="envelope" class="envelope-real">
+      <div class="envelope-top-content">
+        <p class="welcome-kicker">Para mi persona favorita</p>
+        <h1 class="welcome-title">Tengo un regalo para ti</h1>
+      </div>
+
+      <!-- Sello posicionado exactamente en la punta de la solapa -->
+      <button id="enter-btn" class="seal-btn" aria-label="Abrir sobre">
+        <img src="assets/regalos/sello.webp" alt="Sello de corazón dorado" class="seal-img" />
+      </button>
+
+      <div class="envelope-bottom-content">
+        <p class="seal-hint">Toca el sello para abrir</p>
+        <p class="welcome-sub">Sube un poquito el volumen antes de entrar</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón flotante de música -->
+  <button id="music-btn" class="music-btn hidden" aria-label="Pausar o reproducir música" title="Música">
+    <span id="music-icon">🎵</span>
+  </button>
+
+  <!-- Guirnalda de luces navideñas -->
+  <div class="lights-garland" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span>
+  </div>
+
+  <!-- Contenido Principal -->
+  <main id="main-content" class="main-content">
+
+    <!-- Portada / Hero -->
+    <header class="hero reveal">
+      <p class="hero-date">Navidad 2026</p>
+      <h1 class="hero-title">Una Navidad Contigo</h1>
+      <p class="hero-quote">
+        “Cada instante a tu lado merecen guardarse como pequeños tesoros.”
+      </p>
+      <div class="scroll-hint">
+        <span>Desliza hacia abajo</span>
+        <svg class="scroll-arrow-svg" viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 6L24 20L40 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 18L24 29L36 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Dedicatoria -->
+    <section class="intro-section reveal">
+      <div class="glass-card">
+        <h2>Hola, mi amor</h2>
+        <p>
+          Quise hacerte algo diferente esta Navidad. Aquí abajo encontrarás 8 pequeños recuerdos
+          que significan muchísimo para mí. <p>Toca cada regalo para descubrir qué hay dentro...
+          <p>y desbloquea un regalo final.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contador de Progreso -->
+    <section class="progress-section reveal">
+      <p id="progress-text">Has abierto <strong>0</strong> de <strong>8</strong> regalos</p>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Cuadrícula de los 8 Regalitos -->
+    <section class="gifts-section">
+      <div id="gifts-grid" class="gifts-grid"></div>
+    </section>
+
+    <!-- Regalo Final Desbloqueable -->
+    <section id="final-section" class="final-section reveal">
+      <div id="final-card" class="final-card locked">
+        <div id="final-badge" class="final-badge">Bloqueado</div>
+        <h2 id="final-title">Tu Regalo Final</h2>
+        <p id="final-desc">Abre los 8 recuerdos de arriba para desbloquear esta sorpresa.</p>
+
+        <div id="final-gift-box" class="final-gift-wrap" role="button" tabindex="0" aria-label="Regalo final">
+          <img
+            src="assets/regalos/regalo_inicio.webp"
+            alt="Regalo final"
+            class="final-gift-img"
+          />
+          <span class="final-lock-icon" id="final-lock-icon">🔒</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Hecho con todo mi cariño para ti</p>
+    </footer>
+  </main>
+
+  <!-- Modal para ver cada Foto estilo Polaroid -->
+  <div id="photo-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-content polaroid-modal">
+      <button class="modal-close" data-close="true" aria-label="Cerrar">×</button>
+      <div class="polaroid">
+        <div class="polaroid-img-wrap">
+          <img id="modal-img" src="" alt="Recuerdo especial" />
+        </div>
+        <div class="polaroid-caption">
+          <span id="modal-tag" class="polaroid-tag"></span>
+          <p id="modal-phrase" class="polaroid-phrase"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para la Carta Final -->
+  <div id="letter-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-content letter-modal-content">
+      <button class="modal-close" data-close="true" aria-label="Cerrar">×</button>
+      <div class="letter-paper">
+        <div class="letter-inner-frame">
+          <div class="letter-ornament">✦ ✦ ✦</div>
+          <div class="letter-photo-frame">
+            <img id="letter-photo" src="" alt="Foto especial" />
+          </div>
+          <h2 id="letter-title"></h2>
+          <div id="letter-body" class="letter-body"></div>
+          <p id="letter-sign" class="letter-sign"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de aviso -->
+  <div id="toast" class="toast">¡Desbloqueaste tu regalo final! Desliza hasta abajo ✨</div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
