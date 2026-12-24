@@ -61,7 +61,7 @@ const REGALOS = [
 ];
 
 const CARTA_FINAL = {
-  foto: "assets/img/foto_final.jpg", // Cambia a .webp si la optimizaste
+  foto: "assets/img/foto_final.JPG", // Cambia a .webp si la optimizaste
   titulo: "Feliz Navidad, mi amor",
   parrafos: [
     "Si llegaste hasta aquí es porque seguramente ya hasta se te salio una lagrimita, jsjsjs (es broma).",
